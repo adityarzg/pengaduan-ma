@@ -6,7 +6,7 @@ use App\Filament\Resources\TicketResource\Pages;
 use App\Filament\Resources\TicketResource\RelationManagers;
 use App\Models\Ticket;
 use Filament\Forms;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -16,11 +16,11 @@ class TicketResource extends Resource
 {
     protected static ?string $model = Ticket::class;
 
-    protected static ?string $navigationGroup = 'Tickets';
+    protected static \UnitEnum | string | null $navigationGroup = 'Tickets';
     
     protected static ?string $navigationLabel = 'Semua Pengaduan';
 
-    protected static ?string $navigationIcon = 'heroicon-o-ticket';
+    protected static \BackedEnum | string | null $navigationIcon = 'heroicon-o-ticket';
     
     protected static ?string $slug = 'tickets';
 
@@ -82,11 +82,11 @@ class TicketResource extends Resource
         return $items;
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->schema([
-                Forms\Components\Section::make('Ticket Info')
+                \Filament\Schemas\Components\Section::make('Ticket Info')
                     ->schema([
                         Forms\Components\TextInput::make('ticket_number')
                             ->required()
@@ -116,7 +116,7 @@ class TicketResource extends Resource
                             ->preload(),
                     ])->columns(2),
 
-                Forms\Components\Section::make('Requester Details')
+                \Filament\Schemas\Components\Section::make('Requester Details')
                     ->schema([
                         Forms\Components\TextInput::make('requester_name')
                             ->required()
@@ -133,7 +133,7 @@ class TicketResource extends Resource
                             ->maxLength(255),
                     ])->columns(3),
 
-                Forms\Components\Section::make('Issue Description')
+                \Filament\Schemas\Components\Section::make('Issue Description')
                     ->schema([
                         Forms\Components\TextInput::make('subject')
                             ->required()
@@ -207,15 +207,15 @@ class TicketResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\Action::make('detail')
+                \Filament\Actions\Action::make('detail')
                     ->label('Tanggapi')
                     ->icon('heroicon-o-chat-bubble-left-right')
                     ->color('primary')
                     ->url(fn (Ticket $record): string => static::getUrl('detail', ['record' => $record])),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()
+                \Filament\Actions\BulkActionGroup::make([
+                    \Filament\Actions\DeleteBulkAction::make()
                         ->visible(fn () => auth()->user()?->isAdmin()),
                 ]),
             ]);

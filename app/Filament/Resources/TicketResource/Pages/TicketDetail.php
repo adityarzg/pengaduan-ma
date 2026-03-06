@@ -5,7 +5,7 @@ namespace App\Filament\Resources\TicketResource\Pages;
 use App\Filament\Resources\TicketResource;
 use App\Models\Reply;
 use Filament\Forms\Components\Textarea;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Resources\Pages\EditRecord;
 use Filament\Actions;
 use Filament\Notifications\Notification;
@@ -45,11 +45,11 @@ class TicketDetail extends EditRecord
         ];
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
+        return $schema
             ->schema([
-                \Filament\Forms\Components\Section::make('Informasi Dasar')
+                \Filament\Schemas\Components\Section::make('Informasi Dasar')
                     ->description('Detail pengadu dan subjek laporan')
                     ->schema([
                         \Filament\Forms\Components\Placeholder::make('ticket_number')
@@ -63,14 +63,14 @@ class TicketDetail extends EditRecord
                             ->content(fn ($record) => strtoupper($record->status)),
                     ])->columns(3),
 
-                \Filament\Forms\Components\Section::make('Riwayat Percakapan')
+                \Filament\Schemas\Components\Section::make('Riwayat Percakapan')
                     ->schema([
                         \Filament\Forms\Components\ViewField::make('replies')
                             ->view('filament.resources.tickets.view-chat')
                             ->columnSpanFull(),
                     ]),
 
-                \Filament\Forms\Components\Section::make('Balas Pengadu')
+                \Filament\Schemas\Components\Section::make('Balas Pengadu')
                     ->schema([
                         Textarea::make('new_reply')
                             ->label('Pesan')
@@ -82,7 +82,7 @@ class TicketDetail extends EditRecord
                             ->onColor('warning'),
                     ])
                     ->footerActions([
-                        \Filament\Forms\Components\Actions\Action::make('submitReply')
+                        \Filament\Actions\Action::make('submitReply')
                             ->label('Kirim Jawaban')
                             ->color('primary')
                             ->action(function (array $data, $record) {

@@ -21,9 +21,13 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Administrator', 
                 'password' => \Illuminate\Support\Facades\Hash::make('password'),
-                'role' => 'admin'
+                'role' => 'admin',
+                'type' => 'internal',
+                'email_verified_at' => now(),
             ]
         );
+
+        $this->command->info('Admin user seeded successfully with internal type and verified email.');
 
         $this->call([
             InitialDataSeeder::class,

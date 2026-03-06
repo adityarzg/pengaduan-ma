@@ -27,28 +27,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Pengaduan BUA')
-            ->brandLogo(fn () => view('filament.logo'))
             ->colors([
-                'primary' => [
-                    50 => '#f0f7ff',
-                    100 => '#e0efff',
-                    200 => '#b8daff',
-                    300 => '#7cc0ff',
-                    400 => '#38a1ff',
-                    500 => '#0066ff', // Home page primary
-                    600 => '#0052cc',
-                    700 => '#003e99',
-                    800 => '#002966',
-                    900 => '#001433',
-                    950 => '#000a1a',
-                ],
+                'primary' => Color::Amber,
             ])
-            ->font('Inter')
-            ->renderHook(
-                'panels::auth.login.before',
-                fn () => view('filament.login-extra'),
-            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
@@ -56,6 +37,8 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
+                \App\Filament\Widgets\StatsGlassOverview::class,
+                \App\Filament\Widgets\TicketsChart::class,
                 Widgets\AccountWidget::class,
                 Widgets\FilamentInfoWidget::class,
             ])
