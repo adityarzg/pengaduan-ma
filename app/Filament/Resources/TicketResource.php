@@ -12,12 +12,75 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
-
 class TicketResource extends Resource
 {
     protected static ?string $model = Ticket::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Tickets';
+    
+    protected static ?string $navigationLabel = 'Semua Pengaduan';
+
+    protected static ?string $navigationIcon = 'heroicon-o-ticket';
+    
+    protected static ?string $slug = 'tickets';
+
+    public static function canCreate(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function getNavigationItems(): array
+    {
+        $user = auth()->user();
+        $items = [];
+
+        // All users see 'Laporan Baru'
+        $items[] = \Filament\Navigation\NavigationItem::make('Laporan Baru')
+            ->group('Tickets')
+            ->icon('heroicon-o-exclamation-circle')
+            ->url(static::getUrl('index', ['activeTab' => 'open']))
+            ->badge(static::getEloquentQuery()->where('status', 'open')->count())
+            ->isActiveWhen(fn () => request()->get('activeTab') === 'open')
+            ->sort(1);
+
+        // All users see 'Balasan Pengadu'
+        $items[] = \Filament\Navigation\NavigationItem::make('Balasan Pengadu')
+            ->group('Tickets')
+            ->icon('heroicon-o-arrow-path')
+            ->url(static::getUrl('index', ['activeTab' => 'customer-reply']))
+            ->badge(static::getEloquentQuery()->where('status', 'customer-reply')->count())
+            ->isActiveWhen(fn () => request()->get('activeTab') === 'customer-reply')
+            ->sort(2);
+
+        // Only Admins see everything else
+        if ($user?->isAdmin()) {
+            $items[] = \Filament\Navigation\NavigationItem::make('Semua Pengaduan')
+                ->group('Tickets')
+                ->icon('heroicon-o-ticket')
+                ->activeIcon('heroicon-s-ticket')
+                ->url(static::getUrl('index'))
+                ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.tickets.index') && !request()->has('activeTab'))
+                ->sort(0);
+
+            $items[] = \Filament\Navigation\NavigationItem::make('Sudah Dijawab')
+                ->group('Tickets')
+                ->icon('heroicon-o-chat-bubble-left-right')
+                ->url(static::getUrl('index', ['activeTab' => 'answered']))
+                ->badge(static::getEloquentQuery()->where('status', 'answered')->count())
+                ->isActiveWhen(fn () => request()->get('activeTab') === 'answered')
+                ->sort(4);
+
+            $items[] = \Filament\Navigation\NavigationItem::make('Selesai')
+                ->group('Tickets')
+                ->icon('heroicon-o-check-circle')
+                ->url(static::getUrl('index', ['activeTab' => 'closed']))
+                ->badge(static::getEloquentQuery()->where('status', 'closed')->count())
+                ->isActiveWhen(fn () => request()->get('activeTab') === 'closed')
+                ->sort(5);
+        }
+
+        return $items;
+    }
 
     public static function form(Form $form): Form
     {
@@ -32,8 +95,8 @@ class TicketResource extends Resource
                         Forms\Components\Select::make('status')
                             ->options([
                                 'open' => 'Open',
-                                'pending' => 'Pending',
-                                'resolved' => 'Resolved',
+                                'answered' => 'Answered',
+                                'customer-reply' => 'Customer Reply',
                                 'closed' => 'Closed',
                             ])
                             ->required()
@@ -100,11 +163,19 @@ class TicketResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('status')
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'open' => 'Laporan Baru',
+                        'answered' => 'Sudah Dijawab',
+                        'customer-reply' => 'Ada Balasan Pengadu',
+                        'closed' => 'Selesai',
+                        default => $state,
+                    })
                     ->color(fn (string $state): string => match ($state) {
                         'open' => 'danger',
-                        'pending' => 'warning',
-                        'resolved' => 'success',
+                        'answered' => 'success',
+                        'customer-reply' => 'warning',
                         'closed' => 'gray',
+                        default => 'gray',
                     })
                     ->searchable(),
                 Tables\Columns\TextColumn::make('priority')
@@ -136,11 +207,16 @@ class TicketResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\Action::make('detail')
+                    ->label('Tanggapi')
+                    ->icon('heroicon-o-chat-bubble-left-right')
+                    ->color('primary')
+                    ->url(fn (Ticket $record): string => static::getUrl('detail', ['record' => $record])),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\DeleteBulkAction::make()
+                        ->visible(fn () => auth()->user()?->isAdmin()),
                 ]),
             ]);
     }
@@ -157,6 +233,7 @@ class TicketResource extends Resource
         return [
             'index' => Pages\ListTickets::route('/'),
             'create' => Pages\CreateTicket::route('/create'),
+            'detail' => Pages\TicketDetail::route('/{record}/detail'),
             'edit' => Pages\EditTicket::route('/{record}/edit'),
         ];
     }

@@ -21,8 +21,14 @@ class Ticket extends Model
         'priority',
         'category_id',
         'user_id',
+        'assigned_to',
         'resolved_at',
     ];
+
+    public function assignee()
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
 
     public function attachments()
     {

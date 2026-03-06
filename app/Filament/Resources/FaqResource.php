@@ -17,6 +17,11 @@ class FaqResource extends Resource
 {
     protected static ?string $model = Faq::class;
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form

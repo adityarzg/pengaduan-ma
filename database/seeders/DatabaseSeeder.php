@@ -22,6 +22,9 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Test User', 'password' => \Illuminate\Support\Facades\Hash::make('password')]
         );
 
-        $this->call(InitialDataSeeder::class);
+        $this->call([
+            InitialDataSeeder::class,
+            TicketDummySeeder::class,
+        ]);
     }
 }
