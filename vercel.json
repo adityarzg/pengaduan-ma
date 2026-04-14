@@ -1,0 +1,16 @@
+{
+    "version": 2,
+    "nodes": [
+        { "src": "public/index.php", "use": "@vercel/php" }
+    ],
+    "routes": [
+        {
+            "src": "/(css|js|images|fonts|favicon.ico)(.*)",
+            "dest": "public/$1$2"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "public/index.php"
+        }
+    ]
+}
