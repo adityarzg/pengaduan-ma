@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Models\Ticket;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
@@ -12,25 +13,29 @@ class StatsGlassOverview extends BaseWidget
     protected function getStats(): array
     {
         return [
-            Stat::make('Total Users', '232')
-                ->description('420 New')
-                ->descriptionIcon('heroicon-m-users')
-                ->color('primary'),
+            Stat::make('Laporan Baru (Open)', Ticket::where('status', 'open')->count())
+                ->description('Tiket yang menunggu respon')
+                ->descriptionIcon('heroicon-m-exclamation-circle')
+                ->color('danger')
+                ->chart([7, 10, 8, 15, 12, 18, 20]),
                 
-            Stat::make('Total Agents', '87')
-                ->description('31 New')
-                ->descriptionIcon('heroicon-m-user-group')
-                ->color('success'),
+            Stat::make('Ada Balasan Pengadu', Ticket::where('status', 'customer-reply')->count())
+                ->description('Menunggu balasan agen')
+                ->descriptionIcon('heroicon-m-arrow-path')
+                ->color('warning')
+                ->chart([2, 5, 3, 7, 4, 8, 6]),
                 
-            Stat::make('Total Categories', '22')
-                ->description('2 New')
-                ->descriptionIcon('heroicon-m-tag')
-                ->color('info'),
+            Stat::make('Sudah Dijawab', Ticket::where('status', 'answered')->count())
+                ->description('Tiket dalam proses/tindak lanjut')
+                ->descriptionIcon('heroicon-m-chat-bubble-left-right')
+                ->color('info')
+                ->chart([15, 12, 18, 20, 16, 25, 22]),
                 
-            Stat::make('Total Articles', '18')
-                ->description('6 Recent')
-                ->descriptionIcon('heroicon-m-document-text')
-                ->color('warning'),
+            Stat::make('Selesai (Closed)', Ticket::where('status', 'closed')->count())
+                ->description('Tiket yang telah diselesaikan')
+                ->descriptionIcon('heroicon-m-check-circle')
+                ->color('success')
+                ->chart([20, 25, 30, 28, 35, 40, 45]),
         ];
     }
 }

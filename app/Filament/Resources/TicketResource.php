@@ -16,6 +16,13 @@ class TicketResource extends Resource
 {
     protected static ?string $model = Ticket::class;
 
+    protected static ?string $recordTitleAttribute = 'ticket_number';
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['ticket_number', 'subject', 'requester_name', 'requester_email'];
+    }
+
     protected static \UnitEnum | string | null $navigationGroup = 'Tickets';
     
     protected static ?string $navigationLabel = 'Semua Pengaduan';
@@ -153,15 +160,33 @@ class TicketResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('ticket_number')
-                    ->searchable()
-                    ->sortable(),
                 Tables\Columns\TextColumn::make('requester_name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('subject')
-                    ->limit(30)
-                    ->searchable(),
+                    ->label('Name')
+                    ->description(fn (Ticket $record): string => $record->requester_email ?? '')
+                    ->searchable(['requester_name', 'requester_email'])
+                    ->sortable()
+                    ->weight('medium')
+                    ->icon('heroicon-m-user-circle')
+                    ->iconColor('gray'),
+                    
+                Tables\Columns\TextColumn::make('requester_whatsapp')
+                    ->label('Phone number')
+                    ->searchable()
+                    ->color('info'),
+                    
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Date created')
+                    ->date('M d, Y')
+                    ->sortable(),
+                    
+                Tables\Columns\TextColumn::make('category.name')
+                    ->label('Category')
+                    ->icon('heroicon-m-squares-2x2')
+                    ->color('gray')
+                    ->sortable(),
+                    
                 Tables\Columns\TextColumn::make('status')
+                    ->label('Tags')
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => match ($state) {
                         'open' => 'Laporan Baru',
@@ -172,37 +197,21 @@ class TicketResource extends Resource
                     })
                     ->color(fn (string $state): string => match ($state) {
                         'open' => 'danger',
-                        'answered' => 'success',
+                        'answered' => 'info',
                         'customer-reply' => 'warning',
-                        'closed' => 'gray',
+                        'closed' => 'success',
                         default => 'gray',
-                    })
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('priority')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'low' => 'info',
-                        'medium' => 'warning',
-                        'high' => 'gray',
-                        'urgent' => 'danger',
-                    })
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('category.name')
-                    ->label('Category')
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('resolved_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    }),
+                    
                 Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Latest update')
+                    ->formatStateUsing(fn ($state) => \Carbon\Carbon::parse($state)->diffForHumans())
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->color('gray'),
             ])
+            ->defaultSort('created_at', 'desc')
+            ->recordClasses(fn (Ticket $record) => 'transition-all hover:bg-gray-50')
+            ->striped(false)
             ->filters([
                 //
             ])

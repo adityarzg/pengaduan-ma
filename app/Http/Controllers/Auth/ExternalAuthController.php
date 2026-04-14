@@ -19,17 +19,18 @@ class ExternalAuthController extends Controller
             \Illuminate\Support\Facades\Log::info('Registering external user', ['email' => $validated['email']]);
 
             $user = \App\Models\User::create([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
+                'name'     => $validated['name'],
+                'email'    => $validated['email'],
                 'password' => \Illuminate\Support\Facades\Hash::make($validated['password']),
-                'type' => 'external',
+                'type'     => 'external',
+                'role'     => 'pelapor',   // pastikan role selalu pelapor
             ]);
 
             \Illuminate\Support\Facades\Log::info('External user created', ['id' => $user->id]);
 
             \Illuminate\Support\Facades\Auth::login($user);
 
-            return redirect()->intended('/')->with('success', 'Registrasi berhasil! Selamat datang.');
+            return redirect()->route('pelapor.dashboard')->with('success', 'Registrasi berhasil! Selamat datang.');
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Registration failed', ['error' => $e->getMessage()]);
             return back()->with('error', 'Terjadi kesalahan saat mendaftar: ' . $e->getMessage())->withInput();
@@ -45,7 +46,8 @@ class ExternalAuthController extends Controller
 
         if (\Illuminate\Support\Facades\Auth::attempt(array_merge($credentials, ['type' => 'external']))) {
             $request->session()->regenerate();
-            return redirect()->intended('/');
+            // Selalu arahkan pelapor ke dashboard mereka sendiri
+            return redirect()->route('pelapor.dashboard');
         }
 
         return back()->withErrors([
@@ -58,6 +60,7 @@ class ExternalAuthController extends Controller
         \Illuminate\Support\Facades\Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/');
+        // Pelapor kembali ke halaman login external
+        return redirect()->route('login.external');
     }
 }

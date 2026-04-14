@@ -17,14 +17,14 @@ class TicketsChart extends ChartWidget
                 [
                     'label' => 'Total Tickets',
                     'data' => [234, 310, 280, 450, 420, 390, 410, 430, 480, 520, 460, 440],
-                    'backgroundColor' => 'rgba(139, 92, 246, 0.1)', 
-                    'borderColor' => '#8b5cf6',
+                    'backgroundColor' => 'rgba(59, 130, 246, 0.1)', 
+                    'borderColor' => '#3b82f6',
                     'borderWidth' => 4,
                     'fill' => true,
                     'tension' => 0.4,
                     'pointRadius' => 0,
                     'pointHoverRadius' => 10,
-                    'pointBackgroundColor' => '#8b5cf6',
+                    'pointBackgroundColor' => '#3b82f6',
                     'pointBorderColor' => '#fff',
                     'pointBorderWidth' => 4,
                 ],
@@ -60,7 +60,7 @@ class TicketsChart extends ChartWidget
                     'ticks' => [
                         'color' => '#94a3b8',
                         'font' => [
-                            'family' => 'Plus Jakarta Sans',
+                            'family' => 'Inter',
                             'weight' => '600',
                         ],
                     ],
@@ -77,8 +77,8 @@ class TicketsChart extends ChartWidget
                 const chart = $event.detail.chart;
                 const ctx = chart.ctx;
                 const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-                gradient.addColorStop(0, "rgba(124, 62, 254, 1)");
-                gradient.addColorStop(1, "rgba(124, 62, 254, 0.2)");
+                gradient.addColorStop(0, "rgba(59, 130, 246, 1)"); // Blue 500
+                gradient.addColorStop(1, "rgba(59, 130, 246, 0.2)");
                 
                 chart.data.datasets[0].backgroundColor = gradient;
                 chart.update();

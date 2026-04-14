@@ -25,16 +25,30 @@ class User extends Authenticatable
         'type',
         'google_id',
         'avatar',
+        'phone',
+        'department',
+        'is_active',
+        'last_login_at',
     ];
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'super-admin';
+    }
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return in_array($this->role, ['admin', 'super-admin']);
     }
 
     public function isStaff(): bool
     {
         return $this->role === 'staff';
+    }
+
+    public function isInternal(): bool
+    {
+        return $this->type === 'internal';
     }
 
     /**

@@ -1,60 +1,109 @@
 @extends('layouts.app')
 
+@section('title', 'Syarat & Ketentuan – Pengaduan MA')
+@section('meta_description', 'Syarat dan ketentuan penggunaan aplikasi Helpdesk Mahkamah Agung Republik Indonesia.')
+
 @section('content')
-<!-- Header Banner Option (matching header text logic from screenshot) -->
-<section class="section pt-4 bg-light" style="border-bottom: 2px dashed #bfdbfe;">
-    <div class="container">
-        <div class="text-center mb-0">
-            <span class="text-primary text-uppercase font-weight-bold" style="letter-spacing: 2px; font-size: 14px;">SYARAT DAN KETENTUAN</span>
-            <h1 class="font-weight-bold mt-2" style="font-size: 32px;"><span class="text-main">Helpdesk</span> <span class="text-muted font-weight-normal">Mahkamah Agung</span><br> <span class="text-muted font-weight-normal">Republik Indonesia</span></h1>
+
+{{-- ── Page Header ── --}}
+<section class="bg-gradient-to-br from-slate-800 to-slate-900 py-16 text-white">
+    <div class="max-w-4xl mx-auto px-5 text-center">
+        <span class="inline-flex items-center gap-2 bg-white/20 text-white text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5">
+            <i class="fa-solid fa-file-lines"></i> Dokumen Resmi
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+            Syarat & Ketentuan
+        </h1>
+        <p class="text-slate-400 text-base max-w-xl mx-auto leading-relaxed">
+            Syarat dan Ketentuan Penggunaan Aplikasi Helpdesk Mahkamah Agung Republik Indonesia.
+        </p>
+    </div>
+</section>
+
+{{-- ── Content ── --}}
+<section class="py-16 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-5">
+
+        {{-- Quick Nav --}}
+        <div class="flex flex-wrap gap-2 mb-10">
+            <a href="#ketentuan-pengguna"
+               class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-600 hover:text-blue-700 hover:border-blue-300 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-user-check text-xs"></i> Ketentuan Pengguna
+            </a>
+            <a href="#ketentuan-penutup"
+               class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-600 hover:text-blue-700 hover:border-blue-300 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-gavel text-xs"></i> Ketentuan Penutup
+            </a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+
+            {{-- Section A --}}
+            <div id="ketentuan-pengguna" class="p-8 border-b border-slate-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+                    <h2 class="text-xl font-bold text-slate-800">Ketentuan Pengguna Helpdesk</h2>
+                </div>
+                <ol class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                    @foreach([
+                        'Ketentuan ini berlaku untuk semua Pengguna di Aplikasi Helpdesk.',
+                        'Aplikasi Helpdesk adalah aplikasi layanan bantuan dari Petugas Helpdesk Mahkamah Agung sesuai ruang lingkup dan batasan Aplikasi e-Court.',
+                        'Pengguna Aplikasi Helpdesk hanya diperkenankan untuk menggunakan Aplikasi Helpdesk untuk tujuan yang dimaksud, yaitu mendapatkan bantuan penyelesaian atas permasalahan penggunaan aplikasi e-Court.',
+                        'Pengguna Helpdesk bertanggung jawab sepenuhnya atas semua kegiatan yang dilakukan dengan <em>username</em> mereka masing-masing.',
+                        'Pengguna Helpdesk dilarang untuk melakukan kegiatan apa pun yang bisa membahayakan keamanan dan stabilitas aplikasi Helpdesk, teknologi pendukung atau data yang tersimpan di dalamnya.',
+                        'Pengguna Helpdesk harus memastikan penggunaan bahasa Indonesia yang sopan dan pantas dalam komunikasi lisan maupun tulisan pada setiap pengiriman Tiket Helpdesk.',
+                        'Pengguna Helpdesk dilarang untuk menggunakan Aplikasi Helpdesk untuk melakukan tindakan-tindakan ilegal.',
+                        'Pengguna Helpdesk dianjurkan untuk tidak membagi <em>username</em> dan <em>password</em> akses ke aplikasi Helpdesk kepada orang lain.',
+                        'Seluruh transaksi data pada Aplikasi Helpdesk hanya dapat dilakukan pada hari dan jam kerja resmi. Transaksi di luar jam kerja akan dihitung efektif pada hari kerja selanjutnya.',
+                    ] as $i => $point)
+                    <li class="flex gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs flex items-center justify-center font-bold mt-0.5">{{ $i+1 }}</span>
+                        <span>{!! $point !!}</span>
+                    </li>
+                    @endforeach
+                </ol>
+            </div>
+
+            {{-- Section B --}}
+            <div id="ketentuan-penutup" class="p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-slate-700 flex items-center justify-center text-white font-bold text-sm">B</div>
+                    <h2 class="text-xl font-bold text-slate-800">Ketentuan Penutup</h2>
+                </div>
+                <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+                    <p>
+                        <strong class="text-slate-800">1.</strong> Setiap tindakan yang dianggap bertentangan dengan Ketentuan Penggunaan Aplikasi ini akan dikenakan sanksi:
+                    </p>
+                    <ul class="ml-6 space-y-2 list-none">
+                        @foreach([
+                            ['bg-yellow-100 text-yellow-700', 'Sanksi Ringan', 'Berupa teguran tertulis dari pihak berwenang.'],
+                            ['bg-orange-100 text-orange-700', 'Sanksi Sedang', 'Berupa pencabutan hak akses untuk sementara.'],
+                            ['bg-red-100 text-red-700',    'Sanksi Berat',  'Berupa pencabutan hak akses secara permanen sesuai bobot pelanggaran.'],
+                        ] as [$cls, $type, $desc])
+                        <li class="flex items-start gap-3 p-3 rounded-xl {{ $cls }} bg-opacity-50">
+                            <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                            <span><strong>{{ $type }}</strong> — {{ $desc }}</span>
+                        </li>
+                        @endforeach
+                    </ul>
+
+                    <p>
+                        <strong class="text-slate-800">2.</strong> Pemberian sanksi tidak menutup kemungkinan dilakukannya gugatan ganti rugi perdata dan/atau penuntutan hukum pidana kepada Pengguna Helpdesk.
+                    </p>
+
+                    <p>
+                        <strong class="text-slate-800">3.</strong> Jika Anda memiliki pertanyaan tentang Ketentuan Penggunaan Aplikasi ini, silakan hubungi Administrator sistem melalui halaman
+                        <a href="{{ url('/#kontak') }}" class="text-blue-600 font-semibold hover:underline">Kontak</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {{-- Footer Note --}}
+        <div class="mt-8 text-center text-xs text-slate-400">
+            Dokumen ini dikeluarkan oleh <strong>Mahkamah Agung Republik Indonesia</strong>
         </div>
     </div>
 </section>
 
-<!-- Content Body -->
-<section class="section py-5">
-    <div class="container" style="max-width: 960px;">
-        <h3 class="font-weight-bold mb-4">Syarat dan Ketentuan Penggunaan Aplikasi Helpdesk Mahkamah Agung</h3>
-        
-        <h5 class="font-weight-bold text-muted mb-4">A. Ketentuan Pengguna Helpdesk</h5>
-
-        <div class="syarat-content line-height-lg text-muted font-size-sm">
-            <p class="mb-4">1. Ketentuan ini berlaku untuk semua Pengguna di Aplikasi Helpdesk.</p>
-
-            <p class="mb-4">2. Aplikasi Helpdesk adalah aplikasi layanan bantuan dari Petugas Helpdesk Mahkamah Agung sesuai ruang lingkup dan batasan Aplikasi e-Court.</p>
-
-            <p class="mb-4">3. Pengguna Aplikasi Helpdesk hanya diperkenankan untuk menggunakan Aplikasi Helpdesk untuk tujuan yang dimaksud, yaitu mendapatkan bantuan penyelesaian atas permasalahan penggunaan aplikasi e-Court.</p>
-
-            <p class="mb-4">4. Pengguna Helpdesk bertanggung jawab sepenuhnya atas semua kegiatan yang dilakukan dengan <span class="font-italic">username</span> mereka masing-masing.</p>
-
-            <p class="mb-4">5. Pengguna Helpdesk dilarang untuk melakukan kegiatan apa pun yang bisa membahayakan keamanan dan stabilitas aplikasi Helpdesk, teknologi pendukung atau data yang tersimpan di dalamnya.</p>
-
-            <p class="mb-4">6. Pengguna Helpdesk harus memastikan penggunaan bahasa Indonesia yang sopan dan pantas dalam komunikasi lisan maupun tulisan pada setiap pengiriman Tike Helpdesk yang dilakukan melalui aplikasi helpdesk.</p>
-
-            <p class="mb-4">7. Pengguna Helpdesk dilarang untuk menggunakan Aplikasi Helpdesk untuk melakukan tindakan-tindakan ilegal.</p>
-
-            <p class="mb-4">8. Pengguna Helpdesk dianjurkan untuk tidak membagi <span class="font-italic">username</span> dan <span class="font-italic">password</span> akses ke aplikasi Helpdesk ke orang lain.</p>
-
-            <p class="mb-5">9. Seluruh transaksi data pada Aplikasi Helpdesk dan modul-modul dibawahnya hanya dapat dilakukan pada hari dan jam kerja resmi pengadilan. Transaksi yang dilakukan diluar hari dan jam kerja resmi pengadilan, akan dihitung efektif pada hari kerja selanjutnya.</p>
-
-
-            <h5 class="font-weight-bold text-muted mb-4 mt-5">B. Ketentuan Penutup</h5>
-            <p class="mb-3">1. Setiap tindakan yang dilakukan Pengguna Helpdesk yang oleh Mahkamah Agung RI dianggap sebagai tindakan yang bertentangan dengan Ketentuan Penggunaan Aplikasi ini akan dikenakan sanksi dalam bentuk :</p>
-
-            <ul class="mb-4 pl-4" style="list-style-type: lower-alpha;">
-                <li class="mb-2">sanksi ringan berupa teguran;</li>
-                <li class="mb-2">sanksi sedang berupa pencabutan hak akses untuk sementara; dan/atau</li>
-                <li class="mb-2">sanksi berat, berupa pencabutan hak akses secara permanen sesuai dengan bobot dan impak pelanggaran yang ditemukan terhadap integritas aplikasi Helpdesk</li>
-            </ul>
-
-            <p class="mb-4">2. Pemberian sanksi tidak menutup kemungkinan dilakukannya gugatan ganti rugi perdata dan/atau penuntutan hukum pidana kepada Pengguna Helpdesk dalam hal ini Mahkamah Agung berpendapat bahwa telah terjadi tindakan yang melawan hukum dan/atau tindak pidana.</p>
-
-            <p class="mb-5">3. Jika Anda memiliki pertanyaan tentang Ketentuan Penggunaan Aplikasi ini silakan hubungi Administrator sistem pada <a href="/#kontak" class="text-primary font-weight-bold">Kontak</a></p>
-        </div>
-
-        <div class="text-center mt-5 pt-5 border-top">
-            <p class="text-muted font-size-sm">Mahkamah Agung RI</p>
-        </div>
-    </div>
-</section>
 @endsection

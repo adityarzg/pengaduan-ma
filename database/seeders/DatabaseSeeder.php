@@ -15,19 +15,58 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // ── Super Admin ───────────────────────────────────────────────────────
         User::updateOrCreate(
-            ['email' => 'admin@helpdesk.com'],
+            ['email' => 'superadmin@helpdesk.com'],
             [
-                'name' => 'Administrator', 
-                'password' => \Illuminate\Support\Facades\Hash::make('password'),
-                'role' => 'admin',
-                'type' => 'internal',
+                'name'             => 'Super Administrator',
+                'password'         => \Illuminate\Support\Facades\Hash::make('superadmin123'),
+                'role'             => 'super-admin',
+                'type'             => 'internal',
+                'is_active'        => true,
                 'email_verified_at' => now(),
             ]
         );
 
-        $this->command->info('Admin user seeded successfully with internal type and verified email.');
+        // ── Admin ─────────────────────────────────────────────────────────────
+        User::updateOrCreate(
+            ['email' => 'admin@helpdesk.com'],
+            [
+                'name'             => 'Administrator',
+                'password'         => \Illuminate\Support\Facades\Hash::make('password'),
+                'role'             => 'admin',
+                'type'             => 'internal',
+                'is_active'        => true,
+                'email_verified_at' => now(),
+            ]
+        );
+
+        // ── Sample Petugas ────────────────────────────────────────────────────
+        $petugasList = [
+            ['name' => 'Ahmad Fauzi',   'email' => 'fauzi@helpdesk.com',   'department' => 'Bagian Kepegawaian'],
+            ['name' => 'Siti Rahayu',   'email' => 'siti@helpdesk.com',    'department' => 'Bagian Keuangan'],
+            ['name' => 'Budi Santoso',  'email' => 'budi@helpdesk.com',    'department' => 'Sub-bagian IT'],
+        ];
+
+        foreach ($petugasList as $petugas) {
+            User::updateOrCreate(
+                ['email' => $petugas['email']],
+                [
+                    'name'             => $petugas['name'],
+                    'password'         => \Illuminate\Support\Facades\Hash::make('password'),
+                    'role'             => 'staff',
+                    'type'             => 'internal',
+                    'department'       => $petugas['department'],
+                    'is_active'        => true,
+                    'email_verified_at' => now(),
+                ]
+            );
+        }
+
+        $this->command->info('✅ Super Admin, Admin, dan sample Petugas berhasil di-seed.');
+        $this->command->info('   • Super Admin  : superadmin@helpdesk.com / superadmin123');
+        $this->command->info('   • Admin        : admin@helpdesk.com / password');
+        $this->command->info('   • Petugas      : fauzi/siti/budi@helpdesk.com / password');
 
         $this->call([
             InitialDataSeeder::class,
